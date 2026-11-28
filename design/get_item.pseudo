@@ -11,20 +11,40 @@ START get_item
 
     # TODO 1: Identify the information the get-item process needs.
     # Consider the current room, item in that room, and player's inventory.
+    SET curren_t Room TO player's current room in St. Jude's Abandoned Hospital
+    SET room_items TO dictionary mapping rooms to their avaialbe items (e.g., Pharmacy -> Salt Vial, Morgue -> Iron Corwbar)
+    SET inventory TO list of items
+    SET command TO ""
 
     # TODO 2: Prompt for and receive the player's get-item command.
+    IF current-_room HAS AN ITEM IN room_items THEN
+       OUTPUT "You see a " + room_items[current_room] + " in this room."
+    END IF
+    OUTPUT "Enter a command (e.g.,  get [item name]):"
+    INPUT comman
 
     # TODO 3: Validate whether the requested item is available in the current
     # room. Show the decision clearly.
+    EXTRACT requested_item FROM command
+    IF current_room HAS AN ITEM IN room_items AND requested_item EQUALS room_items [current_room] THEN
 
     # TODO 4: Describe what happens when the item request is valid.
     # Include the inventory update and player output.
+    ADD requested_item TO inventory 
+    REMOVE room_items[current_room] FROM room_items
+    OUTPUT "You picked up the " + requested_item + " and added it to your inventory!"
+    OUTPUT "Current Inventory: " + inventory
 
     # TODO 5: Describe what happens when the item request is invalid.
     # Include the output the player should receive.
+    ELSE
+       OUTPUT "You cannot get that item here! Either it is not in this room or you already collected it."
+    END IF
 
     # TODO 6: Show how the process returns to or continues the larger gameplay
     # loop after the command is handled.
+    OUTPUT "Returning to main gameplay loop to prompt for the player's next move or get command."
+    CONTINUE main_game_loop
 
 END get_item
 
