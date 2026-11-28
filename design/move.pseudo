@@ -9,17 +9,47 @@
 
 # TODO 1: Identify the information the movement process needs.
 # Consider the player's current room and movement command.
+SET rooms TO dictionary mapping each room in St. Jude's Abandoned Hospital to it's connected directions (North, South, East, West)
+SET current_room TO "Lobby"
+SET command TO ""
 
 # TODO 2: Prompt for and receive the player's movement command.
+OUTPUT "You are currently int the " + curren_room
+OUTPUT "Enter a move command (go North, go South, go East, go West):"
+INPUT Command
 
 # TODO 3: Validate whether the requested movement is possible from the
 # current room. Show the decision clearly.
+EXTRACT direction FROM command
+IF direction IS A VALID KEY IN rooms [current_room][direction] THEN
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+    # TODO 4: Describe what happens when the movement command is valid.
+    # Include the room update and player output.
+    SET current_room TO rooms [current_room] [direction]
+    OUTPUT "You move" + direction + " and enter the " + current_room + "."
 
 # TODO 5: Describe what happens when the movement command is invalid.
 # Include the output the player should receive.
+ELSE
+    OUTPUT "You cannot go that way! The hospital corridor is blocked or there is no door in that direction."
+END IF
 
 # TODO 6: Show how movement fits into repeated gameplay.
 # The final game continues accepting commands until a required ending occurs.
+WHILE current_room IS NOT "Operating Theater"
+     OUTPUT "You are in the " + current_room
+     OUTPUT "Enter your next command:"
+     INPUT command
+     IF commands STARTS WITH "go " THEN
+        EXTRACT direction FROM command
+        IF direction IS A VALID KEY IN rooms[current_room] THEN
+          SET current_room TO rooms[current_room][direction]
+          OUTPUT "You move " + direction + " and enter the " + current_room + "."
+       ELSE
+          OUTPUT "You cannot go that way! Try another direction."
+       END IF
+     ELSE
+         OUTPUT "Invalid command."
+     END IF
+END WHILE
+OUTPUT "You have entered the Operating Theather to face The Head Surgeon's Wraith!"
